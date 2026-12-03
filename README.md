@@ -21,6 +21,8 @@ Unterstützte Aktionen:
 - `?action=getTeilnehmer` liefert ein Objekt mit den Rennschlüsseln `Minis`, `U8`, `U10`, `U12`, `U14U16`, `Maenner` und `Damen`. Jeder Teilnehmende enthält nur `name`, `geschlecht`, `team`, `altersklasse` und `rennen`.
 - `?action=getErgebnisse` liefert ein Objekt mit Rennen als Schlüssel. Je Rennen enthält `categories` Gruppen mit `ageGroup`, `gender` und `results` (Ergebniszeilen als Objekte). Ergebnisfelder sind `Platz`, `Name`, `Verein/Team`, `Zeit` und `Stadtmeister-Platz`.
 
+Für die Minis liefert die öffentliche API ausschließlich Platz 1, die Zeit `00:00:00` und keinen Stadtmeister-Platz. Die Anzeige erfolgt alphabetisch; tatsächliche Zeiten bleiben ausschließlich im privaten Ergebnisblatt. Dazu muss die aktualisierte öffentliche API bereitgestellt sein.
+
 Die Teilnehmerantwort gruppiert nach tatsächlichem Startlauf (`Minis`, `U8`, `U10`, `U12`, `U14U16`, `Maenner`, `Damen`). Jeder Teilnehmer enthält nur `name`, `geschlecht`, `team`, `altersklasse` und `rennen`; konkrete Geburtsjahre stehen weder in den Seitenlabels noch in der API-Antwort.
 
 **Datenschutz:** Nie das Anmelde-Sheet oder eine beschreibbare Zeitnahme-Web-App direkt als öffentliche Datenquelle verwenden. Nur das separate, schreibgeschützte Apps Script aus dem Repository `Baddosch/Zeitnahme`, Branch `Nikolauslauf`, Datei `Backend/publicApi.js` ist für die öffentlichen Seiten vorgesehen. Es gibt ausschließlich freigegebene Namens-, Team-, Altersklassen- und Ergebnisfelder aus. E-Mail-Adressen, Geburtsdaten, Jahrgänge, PLZ, Startnummern und Zahlungsstatus gehören nicht in die öffentliche Antwort. Die Stadtmeisterwertung wird im privaten Zeitnahme-Apps-Script anhand der PLZ berechnet; öffentlich erscheint nur der Stadtmeister-Platz.
