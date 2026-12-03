@@ -189,6 +189,12 @@ table {
   background: #fff;
 }
 
+body[data-page="teilnehmer"] table { table-layout: fixed; }
+body[data-page="teilnehmer"] th:first-child { width: 3.5rem; }
+body[data-page="teilnehmer"] th:nth-child(2) { width: calc((100% - 3.5rem) / 2); }
+body[data-page="teilnehmer"] th,
+body[data-page="teilnehmer"] td { overflow-wrap: anywhere; }
+
 th, td {
   padding: 10px 12px;
   border-bottom: 1px solid #e8ebee;
