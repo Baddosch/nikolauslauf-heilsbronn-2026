@@ -161,6 +161,26 @@ h1 {
   color: #666;
 }
 
+.certificate-status {
+  padding: 12px;
+  color: #842029;
+  background: #f8d7da;
+  border-radius: 6px;
+}
+
+.certificate-button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #ad252b;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.certificate-button:disabled { opacity: .6; cursor: wait; }
+.certificate-button:focus-visible { outline: 2px solid #174f7a; outline-offset: 2px; }
+
 .table-wrap { overflow-x: auto; }
 
 table {

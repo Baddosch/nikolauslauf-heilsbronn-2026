@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ergebnisse – Nikolauslauf Heilsbronn 2026</title>
   <link rel="stylesheet" href="../assets/styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"
+    integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"
+    crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"
+    integrity="sha384-2p6U+1mmqF10USehFeRiyG2ESG9FwIqN+jxULn5w9jjQIihSn9Pt13dVCn/Hawjn"
+    crossorigin="anonymous"></script>
   <script src="../config.js"></script>
   <script defer src="../assets/site.js"></script>
 </head>
@@ -12,6 +18,7 @@
   <main>
     <h1>Ergebnisse</h1>
     <p class="intro">Nikolauslauf Heilsbronn · Sonntag, 6. Dezember 2026</p>
+    <p id="certificate-status" class="certificate-status" role="status" aria-live="polite" hidden></p>
     <div id="data" class="status" role="status" aria-live="polite">Ergebnisse werden geladen …</div>
   </main>
 </body>
