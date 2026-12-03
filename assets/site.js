@@ -67,16 +67,34 @@
     return html + "</tbody></table></div>";
   }
 
+  function renderTabs(items) {
+    var html = '<div class="tabs" role="tablist" aria-label="Rennen">';
+    items.forEach(function (item, index) {
+      html += '<button type="button" role="tab" id="tab-' + item.id + '" aria-controls="panel-' + item.id +
+        '" aria-selected="' + (index === 0 ? "true" : "false") + '">' + escapeHtml(item.label) + "</button>";
+    });
+    return html + "</div>";
+  }
+
+  function bindTabs(root) {
+    root.querySelectorAll('[role="tab"]').forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        root.querySelectorAll('[role="tab"]').forEach(function (item) {
+          item.setAttribute("aria-selected", item === tab ? "true" : "false");
+        });
+        root.querySelectorAll('[role="tabpanel"]').forEach(function (panel) {
+          panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+        });
+      });
+    });
+  }
+
   function renderParticipants(data) {
     var root = document.getElementById("data");
     var maxParticipants = 80;
-    var html = '<div class="tabs" role="tablist" aria-label="Rennen">';
-    races.forEach(function (race, index) {
-      html += '<button type="button" role="tab" id="tab-' + race.key + '" aria-controls="panel-' + race.key +
-        '" aria-selected="' + (index === 0 ? "true" : "false") + '">' + escapeHtml(race.tab || race.label) +
-        " (" + (data[race.key] || []).length + ")</button>";
-    });
-    html += "</div>";
+    var html = renderTabs(races.map(function (race) {
+      return { id: race.key, label: (race.tab || race.label) + " (" + (data[race.key] || []).length + ")" };
+    }));
 
     races.forEach(function (race, raceIndex) {
       var participants = data[race.key] || [];
@@ -111,16 +129,7 @@
     });
     root.className = "";
     root.innerHTML = html;
-    root.querySelectorAll('[role="tab"]').forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        root.querySelectorAll('[role="tab"]').forEach(function (item) {
-          item.setAttribute("aria-selected", item === tab ? "true" : "false");
-        });
-        root.querySelectorAll('[role="tabpanel"]').forEach(function (panel) {
-          panel.hidden = panel.id !== tab.getAttribute("aria-controls");
-        });
-      });
-    });
+    bindTabs(root);
   }
 
   function renderResults(data) {
@@ -135,11 +144,16 @@
       return;
     }
 
-    var html = "";
-    raceIds.forEach(function (id) {
+    var html = renderTabs(raceIds.map(function (id, index) {
+      var race = races.find(function (item) { return item.key === id; });
+      return { id: "result-" + index, label: race ? (race.tab || race.label) : "Rennen " + id };
+    }));
+    raceIds.forEach(function (id, index) {
       var race = data[id] || {};
       var label = races.find(function (item) { return item.key === id; });
-      html += '<section class="race"><h2>' + escapeHtml(label ? label.label : "Rennen " + id) + "</h2>";
+      html += '<section class="race" role="tabpanel" id="panel-result-' + index +
+        '" aria-labelledby="tab-result-' + index + '"' + (index === 0 ? "" : " hidden") +
+        '><h2>' + escapeHtml(label ? label.label : "Rennen " + id) + "</h2>";
       (race.categories || []).forEach(function (category) {
         var ageGroup = String(category.ageGroup || "").replace(/^AK_/, "");
         var title = [ageGroup, category.gender].filter(Boolean).join(" – ");
@@ -170,6 +184,7 @@
     });
     root.className = "";
     root.innerHTML = html;
+    bindTabs(root);
     root.addEventListener("click", function (event) {
       var button = event.target.closest(".certificate-button");
       if (!button || !root.contains(button)) return;

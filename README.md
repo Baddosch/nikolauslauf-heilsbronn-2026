@@ -8,7 +8,7 @@ Statische Seiten für die Teilnehmerübersicht und die Ergebnisse des Nikolausla
 - `teilnehmer/index.html` – öffentliche Teilnehmerübersicht
 - `ergebnisse/index.html` – Ergebnisübersicht
 
-Teilnehmer- und Ergebnisseite sind eigenständige Ansichten ohne Navigationslinks, auch nicht untereinander. Die Teilnehmerseite verwendet eine zusammenhängende Rennleiste mit unterstrichenem aktivem Reiter analog zum Stadtlauf; auf schmalen Bildschirmen darf die Leiste umbrechen.
+Teilnehmer- und Ergebnisseite sind eigenständige Ansichten ohne Navigationslinks, auch nicht untereinander. Beide verwenden eine zusammenhängende Rennleiste mit unterstrichenem aktivem Reiter analog zum Stadtlauf; auf schmalen Bildschirmen darf die Leiste umbrechen. Die Ergebnisseite zeigt Reiter für Rennen, für die Ergebnisse veröffentlicht wurden.
 
 Jeder Startlauf hat maximal 80 Plätze. Die Teilnehmerseite zeigt je Rennen die veröffentlichten (bezahlten) Anmeldungen als Anzahl und Füllbalken an. Zusammen gestartete Altersklassen teilen sich diese 80 Plätze. Der Balken endet bei 100 Prozent; die tatsächliche Anzahl bleibt auch bei Überschreitung sichtbar. Dies ist eine Anzeige, keine technische Anmeldebegrenzung.
 
